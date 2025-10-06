@@ -33,8 +33,8 @@ const displyUsers= async(page=1)=>{
 
             for(let i=1 ; i<= numberOfPages; i++){
 
-              if(i==1 || i==numberOfPages || (i > page-2 && page+2))
-              paginationLink+=`<li class="page-item"><button class="page-link ${i==page?".active":''} " onclick="displyUsers()">${i}</button></li>`;
+              if(i==1 || i==numberOfPages || (i > page-2 && i < page+2))
+              paginationLink+=`<li class="page-item"><button class="page-link ${i==page?".active":''} " onclick="displyUsers(${i})">${i}</button></li>`;
             }
 
             if(page < numberOfPages){
